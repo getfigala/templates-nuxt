@@ -1,0 +1,10 @@
+# Nuxt 4 on Figala: the Nitro node server. Every push deploys. Add a database with [databases.db] and ${{db.DATABASE_URL}}.
+"$schema" = "https://figala.dev/schema/figala.json"
+
+[services.web]
+primary = true
+start = "node .output/server/index.mjs"
+health = "/api/health"
+
+[services.web.env]
+HOST = "0.0.0.0"
